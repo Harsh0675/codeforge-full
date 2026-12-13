@@ -2,7 +2,7 @@
 
 ### A multi-language online code runner built around isolated Docker execution
 
-CodeForge is a full-stack developer tool for writing, compiling, and running code from the browser. It combines a **React + Monaco editor**, **FastAPI API**, **Redis job queue**, **Docker-based language runners**, and **PostgreSQL persistence** into one local development environment.
+CodeForge is a full-stack developer tool for writing, compiling, and running code from the browser. It combines a **React + Monaco editor**, **FastAPI API**, **Redis job queue**, and **Docker-based language runners** into one local development environment.
 
 > **Security:** Code execution is inherently high risk. CodeForge is a development/portfolio project, not a claim of production-grade sandbox security. Public deployment should use dedicated runner infrastructure, hardened container isolation, non-root execution, seccomp/AppArmor, read-only filesystems, strict quotas, egress controls, image pinning, and continuous security testing.
 
@@ -16,7 +16,7 @@ CodeForge is a full-stack developer tool for writing, compiling, and running cod
 | Code execution API | FastAPI + Uvicorn |
 | Async jobs | Redis queue |
 | Sandboxed execution | Disposable Docker runner containers |
-| Persistence | PostgreSQL-ready SQLAlchemy/asyncpg layer |
+| Run results | Stored in Redis (PostgreSQL is in Docker Compose but not used yet) |
 | Languages | Python, C, C++, Java, JavaScript/Node, Go, Rust, PHP |
 | Developer API | OpenAPI / Swagger docs |
 | Environment | Docker Compose |
@@ -53,7 +53,7 @@ React + Monaco IDE
  Docker Runner Image
         │ result
         ▼
- Redis / PostgreSQL
+ Redis
 ```
 
 The API accepts a run request, places the work on Redis, and a worker executes it using the appropriate language-specific Docker image. The client can then retrieve the run result through the API.
@@ -209,7 +209,6 @@ CodeForge is primarily a systems-oriented portfolio project. It demonstrates mor
 
 - asynchronous job processing
 - API design
-- database integration
 - container orchestration
 - language-specific build environments
 - resource limiting
